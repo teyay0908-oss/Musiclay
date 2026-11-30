@@ -32,6 +32,18 @@ jobs:
       - name: Generate Android project
         run: CI=1 npx expo prebuild --platform android --no-install
 
+      - name: Diagnose Expo module configuration
+        run: |
+          echo "=== Expo autolinking resolved modules ==="
+          npx expo-modules-autolinking resolve --platform android --json || true
+          echo "=== Publication entries in Expo module configs ==="
+          find node_modules -name expo-module.config.json -print0 | while IFS= read -r -d '' file; do
+            if grep -q '"publication"' "$file"; then
+              echo "--- $file"
+              grep -n -A8 -B4 '"publication"' "$file" || true
+            fi
+          done
+
       - name: Build installable debug APK
         working-directory: android
         run: ./gradlew assembleDebug
