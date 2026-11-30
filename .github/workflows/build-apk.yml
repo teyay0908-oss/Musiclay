@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Align Expo packages with SDK 54
+        run: npx expo install --fix
+
       - name: Generate Android project
-        run: npx expo prebuild --platform android --no-install --non-interactive
+        run: CI=1 npx expo prebuild --platform android --no-install
 
       - name: Build installable debug APK
         working-directory: android
