@@ -1,0 +1,25 @@
+
+{
+  "expo": {
+    "name": "Musiclay",
+    "slug": "musiclay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.musiclay.app",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.musiclay.app"
+    },
+    "plugins": [],
+    "splash": {
+      "backgroundColor": "#080D09"
+    }
+  }
+}
